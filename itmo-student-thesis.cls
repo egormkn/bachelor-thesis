@@ -420,6 +420,7 @@
 
 %% Шрифты, размеры, расположения заголовков разделов.
 
+\RequirePackage[hidelinks]{hyperref}
 \RequirePackage{titlesec}
 \RequirePackage{titletoc}
 
