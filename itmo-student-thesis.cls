@@ -420,9 +420,9 @@
 
 %% Шрифты, размеры, расположения заголовков разделов.
 
-\RequirePackage[hidelinks]{hyperref}
 \RequirePackage{titlesec}
 \RequirePackage{titletoc}
+\RequirePackage[hidelinks]{hyperref}
 
 \setcounter{secnumdepth}{3}
 \titleformat{\chapter}[block]{\normalsize\bfseries\center}{ГЛАВА~\thechapter.~}%
