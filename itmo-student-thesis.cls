@@ -228,22 +228,34 @@
 \renewbibmacro*{//}{\nopunct\printtext{\addspace\mbox{//}\addnbspace}}
 \renewcommand*{\newblockpunct}{\textemdash\addnbspace\bibsentence}
 \DeclareFieldFormat*{pages}{\mkpageprefix[bookpagination][\mbox]{#1}}
+\DeclareFieldFormat{urldate}{\addcomma\space\bibstring{urlseen}\space#1}
 \DeclareFieldFormat*{labelnumberwidth}{#1}
 \DefineBibliographyStrings{english}{pages={p\adddot}}
 \DefineBibliographyExtras{russian}{\protected\def\bibrangedash{\textendash\penalty\hyphenpenalty}}
 
-% Это ставит сначала русские, потом иностранные источники
-
 \DeclareSourcemap{
     \maps[datatype=bibtex]{
+        % Ставим сначала русские, потом иностранные источники
         \map{
             \step[fieldsource=langid, match=russian, final]
             \step[fieldset=presort, fieldvalue={a}]
-         }
-         \map{
+        }
+        \map{
             \step[fieldsource=langid, notmatch=russian, final]
             \step[fieldset=presort, fieldvalue={z}]
-         }
+        }
+        % Скрываем URL для оффлайн источников
+        \map{
+            \pernottype{online}
+            \step[fieldset=url, null]
+        }
+        % Скрываем DOI для всего
+        \map{
+            \step[fieldset=doi, null]
+        }
+        % \map{
+        %     \step[fieldsource=urldate, match=\regexp{\A(\d{2}).(\d{2}).(\d{4})\Z}, replace={$3-$2-$1}]
+        % }
     }
 }
 
