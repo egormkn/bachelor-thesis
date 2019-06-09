@@ -253,9 +253,14 @@
         \map{
             \step[fieldset=doi, null]
         }
-        % \map{
-        %     \step[fieldsource=urldate, match=\regexp{\A(\d{2}).(\d{2}).(\d{4})\Z}, replace={$3-$2-$1}]
-        % }
+        % Переписываем дату обращения
+        \map{
+            \step[fieldsource=urldate, match=\regexp{\A(\d{2}).(\d{2}).(\d{4})\Z}, replace={$3-$2-$1}]
+        }
+        % Скрываем дату обращения
+        \map{
+            \step[fieldset=urldate, null]
+        }
     }
 }
 
