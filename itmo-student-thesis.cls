@@ -500,7 +500,9 @@
 %%% Считаем в счетчик #2 число ссылок, удовлетворяющих фильтру #1
 \newcommand{\@countsourceswhere}[2]{%
 \setcounter{@bibliocounter}{0}%
+\begin{NoHyper}%
 \printbibliography[env=@fillbibliocounter,heading=reallynone,#1]%
+\end{NoHyper}%
 \setcounter{#2}{\arabic{@bibliocounter}}}
 
 %%% Определяем команды через значения счетчиков
